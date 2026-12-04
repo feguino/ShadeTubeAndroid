@@ -61,7 +61,8 @@ import kotlin.math.abs
 
 private val THEMES = listOf(ThemeMode.System, ThemeMode.Dark, ThemeMode.Light)
 private val ACCENT_MODES = listOf(AccentMode.Dynamic, AccentMode.Fixed, AccentMode.System)
-private val LANGUAGES = listOf("", "tr", "en")
+/** "" = follow the system language (values/ = English when the system language isn't shipped). Keep in sync with res/xml/locales_config.xml. */
+private val LANGUAGES = listOf("", "en", "es", "fr", "tr")
 
 @Composable
 internal fun AppearanceSection(vm: SettingsViewModel, contentPadding: PaddingValues) {
@@ -69,8 +70,10 @@ internal fun AppearanceSection(vm: SettingsViewModel, contentPadding: PaddingVal
     var languageDialog by remember { mutableStateOf(false) }
     val languageLabels = listOf(
         stringResource(R.string.settings_language_system),
-        stringResource(R.string.settings_language_tr),
         stringResource(R.string.settings_language_en),
+        stringResource(R.string.settings_language_es),
+        stringResource(R.string.settings_language_fr),
+        stringResource(R.string.settings_language_tr),
     )
     val materialYou = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     SettingsScaffold(stringResource(R.string.settings_appearance), contentPadding) {

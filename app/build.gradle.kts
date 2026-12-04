@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    // The UI language is picked in the app (Settings › Görünüm › Dil): every language must ship in the base APK.
+    // The UI language is picked in the app (Settings › Appearance › Language): every language must ship in the base APK.
     bundle {
         language {
             enableSplit = false

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ui/sheets. French. -->
+<resources>
+    <string name="sheets_share_title">Partager le titre</string>
+    <string name="sheets_play_next_done">Sera lu ensuite</string>
+    <string name="sheets_unliked">Retiré des Titres likés</string>
+    <string name="sheets_like_only_spotify">Seuls les titres Spotify peuvent être likés</string>
+    <string name="sheets_add_failed">Impossible d\'ajouter à « %1$s »</string>
+    <string name="sheets_already_in_list">Déjà dans « %1$s »</string>
+    <string name="sheets_only_spotify_tracks">Seuls les titres Spotify peuvent être ajoutés</string>
+    <string name="sheets_created">« %1$s » créée</string>
+    <string name="sheets_created_add_failed">« %1$s » créée, mais les titres n\'ont pas pu être ajoutés</string>
+    <string name="sheets_create_failed">Impossible de créer la playlist</string>
+    <string name="sheets_new_not_on_spotify">Ces titres ne sont pas sur Spotify ; ils ne peuvent donc pas être enregistrés dans une playlist Spotify.</string>
+    <string name="sheets_new_spotify_note">Elle sera créée sur votre compte Spotify.</string>
+    <string name="sheets_new_local_note">Donnez-lui un nom. Vous pourrez le modifier plus tard.</string>
+    <string name="sheets_playlist_name_hint">Nom de la playlist</string>
+    <string name="sheets_open">Ouvrir</string>
+    <string name="sheets_removed_from_playlist">Retiré de la playlist</string>
+    <string name="sheets_remove_failed">Impossible de retirer de la playlist</string>
+    <string name="sheets_remove_from_queue">Retirer de la file d\'attente</string>
+    <string name="sheets_remove_from_playlist">Retirer de cette playlist</string>
+    <string name="sheets_suggestion_add">Ajouter la suggestion à la playlist</string>
+    <string name="sheets_suggestion_hide">Masquer la suggestion</string>
+    <string name="sheets_suggestion_hidden">Suggestion masquée</string>
+    <string name="sheets_suggestions_off">Ne plus afficher de suggestions</string>
+    <string name="sheets_unblock_song">Débloquer le titre</string>
+    <string name="sheets_unblock_artist">Débloquer l\'artiste</string>
+    <string name="sheets_block_artist_named">Bloquer l\'artiste : %1$s</string>
+    <string name="sheets_unblocked">Débloqué</string>
+    <string name="sheets_include_sync">Remettre en synchronisation</string>
+    <string name="sheets_no_playlists_title">Aucune playlist pour l\'instant</string>
+    <string name="sheets_no_playlists_body">Créez une playlist et ajoutez-y des titres.</string>
+    <string name="sheets_source_none_title">Aucun candidat trouvé</string>
+    <string name="sheets_source_none_body">Aucune vidéo YouTube ne ressemble à ce titre.</string>
+    <string name="sheets_source_changed">Source modifiée</string>
+    <string name="sheets_source_manual">Choisie manuellement</string>
+</resources>
