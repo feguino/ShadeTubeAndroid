@@ -8,7 +8,7 @@
 
 A native Kotlin / Jetpack Compose port of [ShadeTube for Windows](https://github.com/shadesofdeath/ShadeTube).
 
-[Download](#-download) · [Features](#-features) · [FAQ](#-faq) · [Privacy](#-privacy) · [Build](#-build-from-source) · [Türkçe](#-türkçe)
+[Download](#download) · [Features](#features) · [FAQ](#faq) · [Privacy](#privacy) · [Build](#build-from-source) · [Türkçe](#türkçe)
 
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
@@ -26,7 +26,7 @@ Sign in with Spotify and ShadeTube brings in your library, playlists and home fe
 YouTube recording. You can also skip the sign-in ("Explore without Spotify") and use search, radio, podcasts and local
 files. The interface is a neutral dark (or light) stage whose only color comes from the playing song's artwork.
 
-## ✨ Features
+## Features
 
 **Spotify library**
 - Library, playlists, albums, artists, liked songs and the home feed from your Spotify account
@@ -59,7 +59,7 @@ files. The interface is a neutral dark (or light) stage whose only color comes f
   *Settings › Appearance* (and in Android 13+ per-app language settings)
 - In-app updates from GitHub releases
 
-## ⬇ Download
+## Download
 
 1. Download **`ShadeTube-<version>-android.apk`** from the [latest release](https://github.com/feguino/ShadeTubeAndroid/releases/latest).
 2. Open it and allow installing apps from that source when Android asks.
@@ -73,7 +73,7 @@ packages (only for in-app updates).
 **Updates:** *Settings › About* checks GitHub releases and installs new versions in place. Every release must be signed
 with the same key, or Android refuses the update.
 
-## ❓ FAQ
+## FAQ
 
 **Do I need Spotify Premium?** No. Spotify supplies the library and metadata; the audio comes from YouTube.
 
@@ -86,7 +86,7 @@ remembered. *Settings* can also clear automatically found matches so they are se
 **Can I use it without a Spotify account?** Yes: search, radio, podcasts, downloads and local files work without
 signing in.
 
-## 🔒 Privacy
+## Privacy
 
 ShadeTube has no server of its own and collects no data. The app talks directly to the services it needs:
 
@@ -99,7 +99,7 @@ ShadeTube has no server of its own and collects no data. The app talks directly 
 - **GitHub** — update checks and downloads
 - Only if you turn them on: **Piped / Invidious** instances, **Last.fm**, **ListenBrainz**
 
-## 🛠 Build from source
+## Build from source
 
 Open the project folder in a current Android Studio (it bundles the JDK). From the command line:
 
@@ -107,7 +107,7 @@ Open the project folder in a current Android Studio (it bundles the JDK). From t
 ./gradlew :app:assembleRelease
 ```
 
-- Android Gradle Plugin 9.3, Gradle 9.5, Kotlin 2.2, compile/target SDK 37, min SDK 28, Java 17.
+- Android Gradle Plugin 9.5, Gradle 9.6, Kotlin 2.2, compile/target SDK 37, min SDK 28, Java 17.
 - Release signing reads `keystore.properties` at the project root (see `app/build.gradle.kts`); without it the APK is
   built unsigned.
 - `versionName` must equal the GitHub release tag the APK is attached to; the in-app updater checks it.
@@ -115,19 +115,19 @@ Open the project folder in a current Android Studio (it bundles the JDK). From t
   [`design/faz1/handoff`](design/faz1/handoff).
 - Translations live in `app/src/main/res/values*/` (`values` = English, `values-es`, `values-fr`, `values-tr`).
 
-## 🇹🇷 Türkçe
+## Türkçe
 
 1. [Son sürümden](https://github.com/feguino/ShadeTubeAndroid/releases/latest) **`ShadeTube-<sürüm>-android.apk`** dosyasını indir.
 2. Dosyayı aç; Android sorarsa bu kaynaktan uygulama yüklemeye izin ver (Android 9 veya üstü).
 
 Güncellemeler: *Ayarlar › Hakkında* GitHub sürümlerini kontrol eder ve yeni sürümü üstüne kurar.
 
-## ⚖ Disclaimer
+## Disclaimer
 
 ShadeTube is an independent project and is not affiliated with, endorsed by or connected to Spotify, YouTube, Google or
 any other service it uses. It relies on unofficial endpoints that can change at any time. Use it at your own risk.
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 - [ShadeTube for Windows](https://github.com/shadesofdeath/ShadeTube) by shadesofdeath — the original app this port
   follows
@@ -139,7 +139,7 @@ any other service it uses. It relies on unofficial endpoints that can change at 
 
 The full list with licenses is in the app under *Settings › About*.
 
-## 📄 License
+## License
 
 [BSD 4-Clause](LICENSE) © shadesofdeath — the same license as the original ShadeTube for Windows.
 
