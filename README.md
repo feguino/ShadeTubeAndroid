@@ -47,6 +47,8 @@ files. The interface is a neutral dark (or light) stage whose only color comes f
 
 **Downloads and offline**
 - Download songs as MP3 or keep YouTube's original stream; make whole collections available offline
+- Choose where downloads are saved: the app's own folder, `Download/ShadeTube` (visible to other music apps and kept
+  after uninstalling) or any folder you pick
 - Local audio files play offline and are never searched on YouTube
 
 **More**
@@ -68,7 +70,7 @@ files. The interface is a neutral dark (or light) stage whose only color comes f
 **Requirements:** Android 9 or newer.
 
 **Permissions:** internet; notifications (playback and downloads); audio files (local files, optional); installing
-packages (only for in-app updates).
+packages (only for in-app updates); storage (Android 9 and 10 only, when downloads are saved outside the app folder).
 
 **Updates:** *Settings › About* checks GitHub releases and installs new versions in place. Every release must be signed
 with the same key, or Android refuses the update.
@@ -85,6 +87,13 @@ remembered. *Settings* can also clear automatically found matches so they are se
 
 **Can I use it without a Spotify account?** Yes: search, radio, podcasts, downloads and local files work without
 signing in.
+
+**Where are downloaded songs saved?** By default in the app's own folder,
+`Android/data/com.app.shadetube/files/Music/ShadeTube`, as `<Artist>/<Album>/<Title>`. Android deletes that folder
+when you uninstall the app, and other apps can't see it. To keep your songs, choose another folder in
+*Settings › Downloads › Download folder*: **Downloads folder** (`Download/ShadeTube`) or **Choose a folder…**.
+ShadeTube tests a folder before using it; since Android 11 some shared folders (such as Music) may not allow it, and
+then a folder inside Download is the safe choice. Only new downloads go to the new folder.
 
 ## Privacy
 
