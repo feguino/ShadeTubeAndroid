@@ -1,27 +1,144 @@
+<div align="center">
+
+<img src="design/faz1/handoff/brand/playstore_icon_512.png" width="112" alt="ShadeTube logo" />
+
 # ShadeTube for Android
 
-Your Spotify library, played from YouTube — no ads, no Premium. Kotlin / Jetpack Compose port of
-[ShadeTube for Windows](https://github.com/shadesofdeath/ShadeTube).
+**Your Spotify library, played from YouTube — no ads, no Premium.**
 
-## Install
+A native Kotlin / Jetpack Compose port of [ShadeTube for Windows](https://github.com/shadesofdeath/ShadeTube).
 
-1. Download **`ShadeTube-<version>-android.apk`** from the [latest release](https://github.com/shadesofdeath/ShadeTubeAndroid/releases/latest).
-2. Open it and allow installing apps from that source when Android asks (Android 9 or newer).
+[Download](#-download) · [Features](#-features) · [FAQ](#-faq) · [Privacy](#-privacy) · [Build](#-build-from-source) · [Türkçe](#-türkçe)
 
-Updates: *Settings › About* checks this repository's releases and installs new versions in place.
+![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
+![Languages](https://img.shields.io/badge/UI-EN%20%C2%B7%20ES%20%C2%B7%20FR%20%C2%B7%20TR-DDFF47)
 
-## Türkçe
+<img src="design/faz1/handoff/brand/feature_graphic_1024x500.png" width="720" alt="ShadeTube feature graphic" />
 
-1. [Son sürümden](https://github.com/shadesofdeath/ShadeTubeAndroid/releases/latest) **`ShadeTube-<sürüm>-android.apk`** dosyasını indir.
-2. Dosyayı aç; Android sorarsa bu kaynaktan uygulama yüklemeye izin ver (Android 9 veya üstü).
+</div>
 
-Güncellemeler: *Ayarlar › Hakkında* bu deponun sürümlerini kontrol eder ve yeni sürümü üstüne kurar.
+## ShadeTube
 
-## Build
+Sign in with Spotify and ShadeTube brings in your library, playlists and home feed; every song plays from the matching
+YouTube recording. You can also skip the sign-in ("Explore without Spotify") and use search, radio, podcasts and local
+files. The interface is a neutral dark (or light) stage whose only color comes from the playing song's artwork.
+
+## ✨ Features
+
+**Spotify library**
+- Library, playlists, albums, artists, liked songs and the home feed from your Spotify account
+- Sign in on Spotify's own page; the session cookie is stored encrypted on the device
+- "Made for you" mixes generated on the device, artist radio and smart shuffle that adds suggestions to the queue
+- **Enhance** on playlists mixes suggested songs into the list
+
+**Playback**
+- Ad-free audio from YouTube, with a match score and a manual source switch when a match is wrong
+- Optional backup sources (Piped / Invidious, including your own instance)
+- SponsorBlock: skips sponsor, promo and non-music parts
+- 10-band equalizer (31 Hz – 16 kHz) with a limiter, loudness normalization, crossfade (0 = gapless)
+- Separate speed for music and podcasts, sleep timer (minutes or end of track)
+- Media notification, lock-screen controls, Android Auto and two home-screen widgets
+
+**Lyrics**
+- Synced lyrics from LRCLIB and Spotify, or your own `.lrc` files, with per-song timing offsets
+
+**Downloads and offline**
+- Download songs as MP3 or keep YouTube's original stream; make whole collections available offline
+- Local audio files play offline and are never searched on YouTube
+
+**More**
+- Podcasts (search, subscribe, episodes) and internet radio by genre, country and popularity (Radio Browser)
+- Listening stats with a shareable "Year in review" story card
+- Scrobbling to Last.fm and ListenBrainz
+- Import and export playlists and the queue as M3U, CSV, XSPF and JSON
+- Accent color from the artwork, a fixed color (12 presets + custom) or Material You; dark and light themes
+- Interface in **English, Español, Français and Türkçe** — follows the system language on first run, changeable in
+  *Settings › Appearance* (and in Android 13+ per-app language settings)
+- In-app updates from GitHub releases
+
+## ⬇ Download
+
+1. Download **`ShadeTube-<version>-android.apk`** from the [latest release](https://github.com/feguino/ShadeTubeAndroid/releases/latest).
+2. Open it and allow installing apps from that source when Android asks.
+3. Sign in with Spotify, or tap **Explore without Spotify**.
+
+**Requirements:** Android 9 or newer.
+
+**Permissions:** internet; notifications (playback and downloads); audio files (local files, optional); installing
+packages (only for in-app updates).
+
+**Updates:** *Settings › About* checks GitHub releases and installs new versions in place. Every release must be signed
+with the same key, or Android refuses the update.
+
+## ❓ FAQ
+
+**Do I need Spotify Premium?** No. Spotify supplies the library and metadata; the audio comes from YouTube.
+
+**Is my Spotify password safe?** You sign in on Spotify's own page; ShadeTube never sees the password. Only the session
+cookie is kept, encrypted on the device.
+
+**A song plays the wrong version.** Open the source badge in Now Playing and pick another match; your choice is
+remembered. *Settings* can also clear automatically found matches so they are searched again.
+
+**Can I use it without a Spotify account?** Yes: search, radio, podcasts, downloads and local files work without
+signing in.
+
+## 🔒 Privacy
+
+ShadeTube has no server of its own and collects no data. The app talks directly to the services it needs:
+
+- **Spotify** — sign-in, library, metadata, artwork and lyrics
+- **YouTube** — search and audio
+- **LRCLIB** — lyrics · **SponsorBlock** — skip segments
+- **MusicBrainz, Cover Art Archive, Wikidata / Wikimedia Commons** — metadata and artwork
+- **Apple (iTunes Search, podcast charts)** and podcast feeds — podcasts
+- **Radio Browser** — internet radio
+- **GitHub** — update checks and downloads
+- Only if you turn them on: **Piped / Invidious** instances, **Last.fm**, **ListenBrainz**
+
+## 🛠 Build from source
+
+Open the project folder in a current Android Studio (it bundles the JDK). From the command line:
 
 ```
 ./gradlew :app:assembleRelease
 ```
 
-Release signing reads `keystore.properties` at the project root (see `app/build.gradle.kts`); without it the APK is
-built unsigned. Every release must be signed with the same key, or the in-app updater refuses it.
+- Android Gradle Plugin 9.3, Gradle 9.5, Kotlin 2.2, compile/target SDK 37, min SDK 28, Java 17.
+- Release signing reads `keystore.properties` at the project root (see `app/build.gradle.kts`); without it the APK is
+  built unsigned.
+- `versionName` must equal the GitHub release tag the APK is attached to; the in-app updater checks it.
+- Architecture and porting notes: [`docs/`](docs). Design handoff (tokens, components, screens, brand):
+  [`design/faz1/handoff`](design/faz1/handoff).
+- Translations live in `app/src/main/res/values*/` (`values` = English, `values-es`, `values-fr`, `values-tr`).
+
+## 🇹🇷 Türkçe
+
+1. [Son sürümden](https://github.com/feguino/ShadeTubeAndroid/releases/latest) **`ShadeTube-<sürüm>-android.apk`** dosyasını indir.
+2. Dosyayı aç; Android sorarsa bu kaynaktan uygulama yüklemeye izin ver (Android 9 veya üstü).
+
+Güncellemeler: *Ayarlar › Hakkında* GitHub sürümlerini kontrol eder ve yeni sürümü üstüne kurar.
+
+## ⚖ Disclaimer
+
+ShadeTube is an independent project and is not affiliated with, endorsed by or connected to Spotify, YouTube, Google or
+any other service it uses. It relies on unofficial endpoints that can change at any time. Use it at your own risk.
+
+## 🙏 Acknowledgements
+
+- [ShadeTube for Windows](https://github.com/shadesofdeath/ShadeTube) by shadesofdeath — the original app this port
+  follows
+- [YoutubeExplode](https://github.com/Tyrrrz/YoutubeExplode) — the YouTube client is a Kotlin port of
+  shadesofdeath/YoutubeExplode, modelled on it
+- Jetpack Compose, AndroidX, Media3, WorkManager, Kotlin coroutines and serialization, OkHttp, Coil
+- LRCLIB, SponsorBlock, MusicBrainz, Cover Art Archive, ListenBrainz, Radio Browser
+- Fonts: Bricolage Grotesque, Instrument Sans and JetBrains Mono (SIL Open Font License 1.1)
+
+The full list with licenses is in the app under *Settings › About*.
+
+## 📄 License
+
+This repository does not include a license file yet. The original ShadeTube for Windows is released under the
+BSD 4-Clause license © shadesofdeath.
