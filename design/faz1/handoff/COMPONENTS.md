@@ -28,7 +28,7 @@ Variants: normal · playing (title `accent` + 16 bar indicator over the cover wi
 132 cover (6 corner radius) + 8 + title `titleSmall` 12.5/600 + subtitle 11.5 `text3`; strip padding 20, gap 12. Small variant: 116. “Recently played” tile: 56 height, `surface2`, 10 corner radius, 44 cover + text 13/600; 2 columns with 8 gap.
 
 ## “Made for You” Card
-168×104, `surface2`, 1px `surface3` border, 12 corner radius, 12 padding. Top: `overline` 10 mono (card-specific accent color). Bottom: `headlineSmall` 17/700, 2 lines. Crescent mark at top right (90 circle + 90 offset circle) in the card color.
+168×104, `surface2`, 1px `surface3` border, 12 corner radius, 12 padding. Top: `overline` 10 mono (card-specific accent color). Bottom: `headlineSmall` 17/700, 2 lines. Brand disc mark at top right (90 disc, clipped by the card) in the card color.
 
 ## Badges
 Source badge: `monoSmall` 11, 5×10 padding, 6 corner radius, `surface2` background, 1px `surface3` border, `text2`. “Live”: pill, 20 height, `error` background, white text + 6 dot (1 s pulse). Number badge (new podcast episode): 18 minimum, pill, `accent`/`onAccent`, `labelSmall`.
