@@ -1,126 +1,126 @@
-# ShadeTube — Tasarım Handoff
+# ShadeTube — Design Handoff
 
-Kotlin + Jetpack Compose için tasarım paketi. Bu klasördeki her şey koda doğrudan çevrilebilir.
+Design package for Kotlin + Jetpack Compose. Everything in this folder can be translated directly into code.
 
-> **Kapsam notu.** Bu paket Faz 1'i içerir: tam görsel kimlik, token'lar, Theme.kt, 88 ikon, marka/ikon varlıkları, animasyonlar, yer tutucular, Türkçe metinler (tüm ekranlar için) ve üç ana ekranın hi-fi tasarımı + redline'ı (Ana sayfa, Şimdi Çalıyor, Liste detayı, Mini oynatıcı). Kalan ekranlar (4–26) `SCREENS.md`'de bileşen ve davranış düzeyinde spesifikasyon olarak yazılıdır; hi-fi görselleri Faz 2'de eklenecektir.
+> **Scope note.** This package includes Phase 1: the complete visual identity, tokens, Theme.kt, 88 icons, brand/icon assets, animations, placeholders, Turkish text (for all screens), and hi-fi designs plus redlines for three main screens (Home, Now Playing, List Detail, Mini Player). The remaining screens (4–26) are specified at the component and behavior level in `SCREENS.md`; hi-fi visuals will be added in Phase 2.
 
-## Klasörler
+## Folder structure
 
-| Klasör | İçerik |
+| Folder | Content |
 |---|---|
-| `tokens/tokens.json` | Renk (koyu + açık + vurgu kuralı), tipografi ölçeği (sp), spacing (4dp), köşe, elevation, motion |
-| `compose/Theme.kt` | ColorScheme, Typography, Shapes, `ShadeAccent` CompositionLocal, vurgu sınırlama |
-| `icons/` | 88 SVG, 24dp, `ic_` + snake_case; nav ikonlarının `_filled` çiftleri. Yalnızca path/rect/circle/g → Android Studio Vector Asset importer |
-| `brand/` | Logo (işaret, yazı, tam, mono), adaptive icon katmanları, bildirim ikonu, splash, 512 Play Store, 1024×500 feature graphic |
-| `animations/` | AVD XML: play↔pause morph, çalıyor çubukları, beğeni kalbi; indirme ilerlemesi Compose notu |
-| `placeholders/` | Albüm, sanatçı, liste, podcast, radyo yer tutucuları (200dp, nötr) |
-| `strings/strings.xml` | Tüm ekranların Türkçe metinleri, anahtar önerileriyle |
-| `COMPONENTS.md` | Bileşenler, durumları, dp ölçüleri |
-| `REDLINES.md` | Ana sayfa, Liste detayı, Mini oynatıcı, Şimdi Çalıyor ölçüleri |
-| `SCREENS.md` | 26 ekranın tamamı için spesifikasyon |
-| `screens/` | Faz 1 hi-fi ekranları (HTML, tarayıcıda açılır; Tweaks ile vurgu modu değiştirilebilir) |
+| `tokens/tokens.json` | Colors (dark + light + accent rule), typography scale (sp), spacing (4dp), corner radii, elevation, motion |
+| `compose/Theme.kt` | ColorScheme, Typography, Shapes, `ShadeAccent` CompositionLocal, accent constraints |
+| `icons/` | 88 SVG, 24dp, `ic_` + snake_case; `_filled` pairs for navigation icons. Only path/rect/circle/g → Android Studio Vector Asset importer |
+| `brand/` | Logo (mark, wordmark, full, mono), adaptive icon layers, notification icon, splash, 512 Play Store, 1024×500 feature graphic |
+| `animations/` | AVD XML: play↔pause morph, playing bars, like heart; download progress Compose note |
+| `placeholders/` | Album, artist, playlist, podcast, radio placeholders (200dp, neutral) |
+| `strings/strings.xml` | English text for all screens, with suggested keys |
+| `COMPONENTS.md` | Components, states, dp measurements |
+| `REDLINES.md` | Measurements for Home, List Detail, Mini Player, and Now Playing |
+| `SCREENS.md` | Specifications for all 26 screens |
+| `screens/` | Phase 1 hi-fi screens (HTML, open in browser; accent mode can be changed with Tweaks) |
 
 ---
 
-## 1. Kimlik kuralları
+## 1. Identity rules
 
-**Kavram: Gölge.** Arayüz nötr, koyu bir sahnedir. Tek renk kaynağı çalan şarkının kapağıdır; bu renk yüzeylere "gölge" gibi düşer (glow, ince kenarlıklar, ilerleme çubukları, seçili durumlar). Marka hiçbir renge bağlı değildir.
+**Concept: Shadow.** The interface is a neutral, dark stage. The only color source is the currently playing song’s artwork; this color falls onto surfaces like a “shadow” (glow, thin borders, progress bars, selected states). The brand is not tied to any one color.
 
-- **Kapaklar keskin kalır (6dp), yüzeyler yumuşar (12/20dp), sheet'ler alttan yükselir (28dp üst / 0 alt).**
-- **Vurgu rengi asla büyük alan doldurmaz** — yalnızca: birincil buton, aktif ikon, ilerleme, seçili nav göstergesi, rozet, glow. Arka planlar hep nötr.
-- **Metin her zaman tam opaklıkta**: text1 / text2 / text3 tokenları; alfa ile soluklaştırma yok (kontrast garantisi).
-- **Kaynak bilgisi düz metin rozet**: `YouTube · 320 kbps · %94 eşleşme` — marka logosu yok.
-- Emoji yok. Resimli ikon yok; set yalnızca çizgi (1.75dp) + oynatma kontrollerinde dolu.
+- **Covers remain sharp (6dp), surfaces soften (12/20dp), and sheets rise from the bottom (28dp top / 0 bottom).**
+- **The accent color never fills a large area** — only: primary button, active icon, progress, selected nav indicator, badge, glow. All backgrounds are neutral.
+- **Text is always fully opaque**: text1 / text2 / text3 tokens; no fading with alpha (contrast guarantee).
+- **Source information is plain text in a badge**: `YouTube · 320 kbps · 94% match` — no brand logos.
+- No emojis. No image icons; the set contains only 1.75dp outlines and filled playback controls.
 
-### Vurgu rengi (3 mod)
-`AccentMode.FromArtwork` (varsayılan) · `Fixed` (12 hazır + özel) · `MaterialYou`.
-Kural `tokens.json → color.accentRule` ve `Theme.kt → clampAccent`:
-1. `Palette` ile Vibrant → DarkVibrant → Muted; kapağın %8'inden azını kaplayanlar elenir.
-2. OKLCH'e çevir. Chroma < 0.06 ise nötr fallback.
-3. L'yi koyu temada 0.72–0.84, açıkta 0.45–0.58 aralığına sıkıştır.
-4. on-accent: L > 0.60 → ink (#0E0F13), değilse beyaz. Her iki durumda ≥ 4.5:1.
-5. Türetilmiş: container %18, glow %35, progressTrack %24, outline %50.
-6. Parça değişince `animateColorAsState` 600 ms standard easing.
+### Accent color (3 modes)
+`AccentMode.FromArtwork` (default) · `Fixed` (12 presets + custom) · `MaterialYou`.
+Rules in `tokens.json → color.accentRule` and `Theme.kt → clampAccent`:
+1. Use Palette: Vibrant → DarkVibrant → Muted; discard colors covering less than 8% of the artwork.
+2. Convert to OKLCH. If chroma < 0.06, use neutral fallback.
+3. Clamp L to 0.72–0.84 in dark theme and 0.45–0.58 in light theme.
+4. on-accent: L > 0.60 → ink (#0E0F13), otherwise white. Both cases maintain ≥ 4.5:1.
+5. Derived values: container 18%, glow 35%, progressTrack 24%, outline 50%.
+6. When the track changes, `animateColorAsState` uses 600 ms standard easing.
 
-### Tipografi
-Bricolage Grotesque (başlık, display) · Instrument Sans (gövde) · JetBrains Mono `tnum` (süre, bitrate, sayaç). Hepsi OFL; `res/font/` içine statik ağırlıklar. Ölçek `tokens.json → typography.scale`; `includeFontPadding = false`.
-%200 font ölçeğinde: satırlar `heightIn(min = 60.dp)` ile büyür, başlıklar `maxLines = 2` + ellipsis, nav etiketleri `maxLines = 1`, çipler yatay kaydırır.
+### Typography
+Bricolage Grotesque (headings, display) · Instrument Sans (body) · JetBrains Mono `tnum` (duration, bitrate, counters). All are OFL; static weights go in `res/font/`. Scale: `tokens.json → typography.scale`; `includeFontPadding = false`.
+At 200% font scale: rows grow with `heightIn(min = 60.dp)`, headings use `maxLines = 2` + ellipsis, nav labels use `maxLines = 1`, and chips scroll horizontally.
 
-### Hareket
-Standart 250 ms `cubic(0.2,0,0,1)`; vurgulu 400 ms `cubic(0.05,0.7,0.1,1)`; spring'ler `ShadeMotion`. Mini → Şimdi Çalıyor paylaşımlı kapak geçişi (`SharedTransitionLayout`). "Hareketi azalt" açıkken glow, paylaşımlı geçiş ve spring kapanır → 150 ms fade.
+### Motion
+Standard 250 ms `cubic(0.2,0,0,1)`; emphasized 400 ms `cubic(0.05,0.7,0.1,1)`; springs use `ShadeMotion`. Mini Player → Now Playing shared cover transition (`SharedTransitionLayout`). When “Reduce motion” is enabled, glow, shared transitions, and springs are disabled → 150 ms fade.
 
 ---
 
-## 2. Navigasyon
+## 2. Navigation
 
-**4 sekme:** Ana sayfa · Ara · Kitaplık · Yayın (Radyo + Podcast). Mini oynatıcı dört sekmede de nav barının üstünde.
+**4 tabs:** Home · Search · Library · Feed (Radio + Podcast). The Mini Player remains above the navigation bar on all four tabs.
 
-- 5 sekme 412dp'de Almanca/Rusça etiketlerle kırpılır; 4 sekmede etiket başına ~103dp.
-- **İndirilenler / Yerel** = Kitaplık filtre çipleri. Aktif indirme varsa Kitaplık ikonunda 2dp ilerleme halkası.
-- **İstatistikler / Ayarlar** = sağ üst avatar → Profil ekranı (ayda birkaç kez bakılan şeyler sekme kapmaz).
-- Predictive back: detay ekranları `PredictiveBackHandler` ile kapak hedefine doğru küçülür; Şimdi Çalıyor aşağı iner (mini oynatıcıya).
+- At 412dp, 5 tabs are clipped in German/Russian labels; with 4 tabs, there is ~103dp per label.
+- **Downloads / Local** = Library filter chips. When an active download exists, the Library icon shows a 2dp progress ring.
+- **Statistics / Settings** = avatar in the top-right → Profile screen (this is opened only a few times per month and is therefore not a tab).
+- Predictive back: detail screens shrink toward the cover target with `PredictiveBackHandler`; Now Playing moves downward (into the Mini Player).
 
 ```
-Ana sayfa ─ Liste / Albüm / Sanatçı detayı ─ Tümünü gör
-Ara ─ Sonuçlar(5 sekme) ─ Link kartı → İçe aktar
-Kitaplık ─ Beğenilenler ─ Filtreler ─ Klasörler ─ + (Yeni liste / İçe aktar)
-Yayın ─ [Radyo | Podcast] ─ Program → Bölüm ─ RSS ekle
-Avatar → Profil ─ İstatistikler ─ Ayarlar ─ Ekolayzer ─ Engellenenler ─ Hakkında
-Mini oynatıcı ↑ Şimdi Çalıyor ─ Sıradaki · Sözler · İlgili ─ Karaoke ─ Kaynağı değiştir ─ Şarkı menüsü
+Home ─ Playlist / Album / Artist detail ─ View all
+Search ─ Results (5 tabs) ─ Link card → Import
+Library ─ Liked songs ─ Filters ─ Folders ─ + (New playlist / Import)
+Feed ─ [Radio | Podcast] ─ Show → Episode ─ Add RSS
+Avatar → Profile ─ Statistics ─ Settings ─ Equalizer ─ Blocked ─ About
+Mini Player ↑ Now Playing ─ Up next · Lyrics · Related ─ Karaoke ─ Change source ─ Song menu
 ```
 
 ---
 
-## 3. Compose uygulama notları
+## 3. Compose implementation notes
 
 ### Edge-to-edge
-`enableEdgeToEdge()`; `Scaffold(contentWindowInsets = WindowInsets(0))`; nav bar 80dp + `navigationBarsPadding()`; mini oynatıcı `bottom = 80 + 12dp`.
+`enableEdgeToEdge()`; `Scaffold(contentWindowInsets = WindowInsets(0))`; navigation bar 80dp + `navigationBarsPadding()`; Mini Player `bottom = 80 + 12dp`.
 
-### Kapak glow'u
+### Cover glow
 ```kotlin
 Modifier.drawBehind {
     drawCircle(Brush.radialGradient(listOf(accent.glow, Color.Transparent), radius = size.minDimension * .9f),
         center = center + Offset(0f, size.height * .1f))
 }
 ```
-Kapak için: `Modifier.shadow(30.dp, RoundedCornerShape(8.dp), ambientColor = accent.glow, spotColor = accent.glow)` (API 28+ renkli gölge; altında glow'u drawBehind gradyanı taşır).
+For covers: `Modifier.shadow(30.dp, RoundedCornerShape(8.dp), ambientColor = accent.glow, spotColor = accent.glow)` (API 28+ colored shadows; the drawBehind gradient adds the glow underneath).
 
-### Bulanık arka plan (Şimdi Çalıyor)
-API 31+: `Modifier.blur(60.dp)` uygulanmış, 1.2× ölçekli kapak `Image` + üstüne `surface0 @ 70%`.
-API < 31 fallback: `drawBehind` radial gradient — merkez `accent.glow`, kenar `surface0` (tasarımda gösterilen de budur; iki yol görsel olarak aynı hedefe gider).
+### Blurred background (Now Playing)
+API 31+: apply `Modifier.blur(60.dp)` to a 1.2× scaled cover `Image`, then overlay `surface0 @ 70%`.
+API < 31 fallback: `drawBehind` radial gradient — center `accent.glow`, edges `surface0` (as shown in the design; both paths lead to the same visual result).
 
-### Mini oynatıcı
-`AnchoredDraggable` dikey (collapsed / expanded) + yatay `swipeable` (önceki/sonraki, eşik 40 %). `SharedTransitionLayout` ile kapak (`key = "cover"`) ve başlık taşınır. Arka plan `surface3 @ 90%` + `blur(20.dp)`; API < 31'de düz `surface3`.
+### Mini Player
+Vertical `AnchoredDraggable` (collapsed / expanded) + horizontal `swipeable` (previous/next, 40% threshold). Move the cover (`key = "cover"`) and title with `SharedTransitionLayout`. Background: `surface3 @ 90%` + `blur(20.dp)`; use flat `surface3` for API < 31.
 
-### İlerleme çubuğu (tampon dahil)
-`Canvas` 4dp: track `text1 @12%` → buffered `accent.progressTrack` → played `accent`; thumb 12dp, sürüklerken 16dp (spring heartPop). `Slider` yerine özel çizim; a11y için `Modifier.progressSemantics`.
+### Progress bar (including buffer)
+`Canvas` 4dp: track `text1 @12%` → buffered `accent.progressTrack` → played `accent`; thumb 12dp, 16dp while dragging (spring heartPop). Custom drawing instead of `Slider`; a11y via `Modifier.progressSemantics`.
 
-### Isı haritası (İstatistikler)
-7 × 24 `Canvas`; hücre `(width-6*2dp)/24`, boşluk 2dp, köşe 2dp. Renk: `lerp(surface2, accent, value.pow(.7f))`. Dokununca tooltip `Popup`.
+### Heatmap (Statistics)
+7 × 24 `Canvas`; cell `(width-6*2dp)/24`, gap 2dp, corner radius 2dp. Color: `lerp(surface2, accent, value.pow(.7f))`. On touch, show `tooltip` with `Popup`.
 
-### Ekolayzer eğrisi
-10 bant, `Canvas`: noktalar arası Catmull-Rom → cubicTo. Eğri altı `accent @ 18%` dolgu, çizgi 2dp accent, tutamaklar 20dp (hit 48dp). `detectDragGestures` en yakın bandı yakalar; `-12..+12 dB`.
+### Equalizer curve
+10 bands, `Canvas`: Catmull-Rom between points → cubicTo. Fill below the curve `accent @ 18%`, line 2dp accent, handles 20dp (48dp hit area). `detectDragGestures` captures the nearest band; `-12..+12 dB`.
 
-### Karaoke dolum efekti
-Aktif satır `Text` iki kez: altta `text3`, üstte `accent`; üstteki `Modifier.drawWithContent { clipRect(right = size.width * progress) { this@drawWithContent.drawContent() } }`. `progress` = (now − lineStart)/(lineEnd − lineStart). Kontroller 3 sn hareketsizlikte 250 ms fade.
+### Karaoke fill effect
+Draw the active line of `Text` twice: `text3` underneath, `accent` on top. Apply on top: `Modifier.drawWithContent { clipRect(right = size.width * progress) { this@drawWithContent.drawContent() } }`. `progress` = (now − lineStart)/(lineEnd − lineStart). Controls fade over 250 ms after 3 seconds of inactivity.
 
-### Çalıyor göstergesi
-`rememberInfiniteTransition` 3 çubuk, scaleY .35↔1, 1000/800/1100 ms, `transformOrigin(0.5, 1)`. Duraklatınca scaleY .35'e 250 ms iner.
+### Playing indicator
+`rememberInfiniteTransition` 3 bars, scaleY .35↔1, 1000/800/1100 ms, `transformOrigin(0.5, 1)`. When paused, scaleY animates to .35 over 250 ms.
 
-### Shimmer iskeletleri
-`surface2` üstünde `surface3` bant, 1200 ms linear, 20° eğim; listeler 6 satır, kartlar 3 adet.
+### Shimmer skeletons
+On `surface2`, a `surface3` band, 1200 ms linear, 20° tilt; lists 6 rows, cards 3 items.
 
 ### Snackbar
-`surface3`, 12dp köşe, text1, aksiyon accent; nav bar + mini oynatıcı üstünde (`bottom = 80 + 64 + 24dp`).
+`surface3`, 12dp corner radius, text1, accent action; above navigation bar + Mini Player (`bottom = 80 + 64 + 24dp`).
 
-### Erişilebilirlik
-Tüm ikon butonları `contentDescription` (`strings.xml` `_cd` anahtarları). Minimum 48dp hit; 40dp görsel ikon butonları `minimumInteractiveComponentSize()` ile 48'e dolar. Seçili nav öğesi `selected = true` semantiği. İlerleme `progressSemantics`.
+### Accessibility
+All icon buttons have `contentDescription` (`strings.xml` `_cd` keys). Minimum 48dp hit area; 40dp visual icon buttons expand to 48 using `minimumInteractiveComponentSize()`. Selected nav items use `selected = true` semantics. Progress uses `progressSemantics`.
 
-### Widget (Glance) ve bildirim
-Widget 4×1: kapak 48 + başlık/sanatçı + prev/play/next. 4×2: kapak 96 + ilerleme + 5 kontrol. Arka plan `surface2`, vurgu Material You (`GlanceTheme`). Bildirim: `MediaStyle`, küçük ikon `ic_notification`, aksiyonlar prev/play-pause/next/like.
+### Widget (Glance) and notification
+4×1 widget: cover 48 + title/artist + prev/play/next. 4×2 widget: cover 96 + progress + 5 controls. Background `surface2`, accent Material You (`GlanceTheme`). Notification: `MediaStyle`, small icon `ic_notification`, actions prev/play-pause/next/like.
 
 ### Android Auto
-`MediaBrowserService` kökü: Ana sayfa (Son çalınanlar, Sana özel, Senin için yapıldı), Kitaplık (Beğenilenler, Listeler, Albümler, İndirilenler), Radyo (Favoriler, Son dinlenenler). Grid stili kapaklı öğeler.
+`MediaBrowserService` root: Home (Recently played, Made for you, Made for you), Library (Liked songs, Playlists, Albums, Downloads), Radio (Favorites, Recently listened).
 
 ### Tablet / ≥ 840dp
-`NavigationRail` (4 öğe + üstte avatar); liste-detay `ListDetailPaneScaffold`. Şimdi Çalıyor: sol 45 % kapak+kontroller, sağ 55 % sözler/sıra sekmeleri.
+`NavigationRail` (4 items + avatar at the top); list-detail `ListDetailPaneScaffold`. Now Playing: left 45% cover + controls, right 55% lyrics/queue tabs.
