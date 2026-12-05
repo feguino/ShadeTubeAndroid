@@ -14,6 +14,7 @@ A native Kotlin / Jetpack Compose port of [ShadeTube for Windows](https://github
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![Languages](https://img.shields.io/badge/UI-EN%20%C2%B7%20ES%20%C2%B7%20FR%20%C2%B7%20TR-DDFF47)
+[![License](https://img.shields.io/badge/License-BSD--4--Clause-blue)](LICENSE)
 
 <img src="design/faz1/handoff/brand/feature_graphic_1024x500.png" width="720" alt="ShadeTube feature graphic" />
 
@@ -140,5 +141,6 @@ The full list with licenses is in the app under *Settings › About*.
 
 ## 📄 License
 
-This repository does not include a license file yet. The original ShadeTube for Windows is released under the
-BSD 4-Clause license © shadesofdeath.
+[BSD 4-Clause](LICENSE) © shadesofdeath — the same license as the original ShadeTube for Windows.
+
+This product includes software developed by shadesofdeath.
