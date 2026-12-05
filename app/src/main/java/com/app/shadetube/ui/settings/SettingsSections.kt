@@ -1,5 +1,10 @@
 package com.app.shadetube.ui.settings
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.selection.selectableGroup
@@ -14,9 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.app.shadetube.R
 import com.app.shadetube.core.AudioQuality
+import com.app.shadetube.core.Paths
 import com.app.shadetube.ui.components.ShadeDialog
 import com.app.shadetube.ui.components.ShadeTextButton
 import com.app.shadetube.ui.nav.LocalNavigator
@@ -244,6 +251,31 @@ internal fun DownloadsSection(vm: SettingsViewModel, contentPadding: PaddingValu
     val downloads by vm.downloads.collectAsStateWithLifecycle()
     var capDialog by remember { mutableStateOf(false) }
     var formatDialog by remember { mutableStateOf(false) }
+    var folderDialog by remember { mutableStateOf(false) }
+    // Android 9 / 10 need the storage permission to write outside the app folder; this runs once it is granted.
+    var afterPermission by remember { mutableStateOf<(() -> Unit)?>(null) }
+    val folderRejected = stringResource(R.string.settings_download_folder_rejected)
+    val permissionNeeded = stringResource(R.string.settings_download_folder_permission)
+    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        val path = Paths.pathOfPickedFolder(uri.toString())
+        if (path == null) nav.message(folderRejected) else vm.setDownloadsDir(path)
+    }
+    val storagePermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val action = afterPermission
+        afterPermission = null
+        if (granted) action?.invoke() else nav.message(permissionNeeded)
+    }
+    fun withStorageAccess(action: () -> Unit) {
+        val needsPermission = Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+        if (needsPermission) {
+            afterPermission = action
+            storagePermission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        } else {
+            action()
+        }
+    }
     LaunchedEffect(Unit) { vm.refreshCaches() }
     SettingsScaffold(stringResource(R.string.settings_download), contentPadding) {
         item(key = "manage") {
@@ -269,7 +301,7 @@ internal fun DownloadsSection(vm: SettingsViewModel, contentPadding: PaddingValu
         item(key = "folder") {
             SettingsRow(
                 stringResource(R.string.settings_download_folder), icon = R.drawable.ic_folder,
-                subtitle = caches.downloadsDir.ifEmpty { "…" },
+                subtitle = caches.downloadsDir.ifEmpty { "…" }, onClick = { folderDialog = true },
             )
         }
         item(key = "format") {
@@ -322,6 +354,37 @@ internal fun DownloadsSection(vm: SettingsViewModel, contentPadding: PaddingValu
             selectedIndex = MP3_KBPS.indexOf(s.downloadMp3Kbps),
             onSelect = { i -> vm.change { it.copy(downloadMp3Kbps = MP3_KBPS[i]) } },
             onDismiss = { formatDialog = false },
+        )
+    }
+    if (folderDialog) {
+        val shared = Paths.sharedDownloadsDir.absolutePath
+        val selected = when (s.downloadsDir) {
+            "" -> 0
+            shared -> 1
+            else -> 2
+        }
+        SettingsChoiceDialog(
+            title = stringResource(R.string.settings_download_folder),
+            options = listOf(
+                stringResource(R.string.settings_download_folder_app),
+                stringResource(R.string.settings_download_folder_shared),
+                stringResource(R.string.settings_download_folder_choose),
+            ),
+            subtitles = listOf(
+                stringResource(R.string.settings_download_folder_app_sub),
+                stringResource(R.string.settings_download_folder_shared_sub),
+                if (selected == 2) s.downloadsDir else stringResource(R.string.settings_download_folder_choose_sub),
+            ),
+            selectedIndex = selected,
+            onSelect = { i ->
+                when (i) {
+                    0 -> vm.setDownloadsDir("")
+                    1 -> withStorageAccess { vm.setDownloadsDir(shared) }
+                    else -> withStorageAccess { runCatching { folderPicker.launch(null) } }
+                }
+            },
+            onDismiss = { folderDialog = false },
+            footer = stringResource(R.string.settings_download_folder_footer),
         )
     }
 }

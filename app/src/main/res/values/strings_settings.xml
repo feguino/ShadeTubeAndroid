@@ -198,4 +198,14 @@
     <string name="settings_blocked_note">Blocked items are skipped in the queue and never show up in radio or suggestions.</string>
     <string name="settings_unblock_cd">Unblock</string>
     <string name="settings_unblocked">\"%1$s\" unblocked</string>
+    <string name="settings_download_folder_app">App folder</string>
+    <string name="settings_download_folder_app_sub">Only ShadeTube sees it; deleted when you uninstall the app</string>
+    <string name="settings_download_folder_shared">Downloads folder</string>
+    <string name="settings_download_folder_shared_sub">Download/ShadeTube on the phone. Other apps can play the songs, and they stay after uninstalling</string>
+    <string name="settings_download_folder_choose">Choose a folder…</string>
+    <string name="settings_download_folder_choose_sub">Any folder on the phone that ShadeTube can save to</string>
+    <string name="settings_download_folder_footer">Only new downloads go to the new folder; songs already downloaded stay where they are.</string>
+    <string name="settings_download_folder_changed">New downloads go to %1$s</string>
+    <string name="settings_download_folder_rejected">ShadeTube can\'t save songs in that folder. Choose a folder inside Download.</string>
+    <string name="settings_download_folder_permission">ShadeTube needs storage access to save outside its own folder.</string>
 </resources>

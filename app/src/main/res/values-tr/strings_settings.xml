@@ -198,4 +198,14 @@
     <string name="settings_blocked_note">Engellenenler çalma sırasında atlanır, radyoda ve önerilerde çıkmaz.</string>
     <string name="settings_unblock_cd">Engeli kaldır</string>
     <string name="settings_unblocked">\"%1$s\" engeli kaldırıldı</string>
+    <string name="settings_download_folder_app">Uygulama klasörü</string>
+    <string name="settings_download_folder_app_sub">Yalnızca ShadeTube görür; uygulamayı kaldırınca silinir</string>
+    <string name="settings_download_folder_shared">İndirilenler klasörü</string>
+    <string name="settings_download_folder_shared_sub">Telefonda Download/ShadeTube. Diğer uygulamalar şarkıları çalabilir ve uygulamayı kaldırınca da kalırlar</string>
+    <string name="settings_download_folder_choose">Klasör seç…</string>
+    <string name="settings_download_folder_choose_sub">Telefonda ShadeTube\'un kaydedebildiği herhangi bir klasör</string>
+    <string name="settings_download_folder_footer">Yalnızca yeni indirmeler yeni klasöre gider; daha önce indirilen şarkılar yerinde kalır.</string>
+    <string name="settings_download_folder_changed">Yeni indirmeler şuraya kaydedilir: %1$s</string>
+    <string name="settings_download_folder_rejected">ShadeTube bu klasöre şarkı kaydedemiyor. Download içinde bir klasör seç.</string>
+    <string name="settings_download_folder_permission">ShadeTube\'un kendi klasörü dışına kaydedebilmesi için depolama izni gerekiyor.</string>
 </resources>

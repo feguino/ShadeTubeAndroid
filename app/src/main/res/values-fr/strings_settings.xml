@@ -198,4 +198,14 @@
     <string name="settings_blocked_note">Les éléments bloqués sont ignorés dans la file d\'attente et n\'apparaissent jamais dans la radio ni les suggestions.</string>
     <string name="settings_unblock_cd">Débloquer</string>
     <string name="settings_unblocked">« %1$s » débloqué</string>
+    <string name="settings_download_folder_app">Dossier de l\'app</string>
+    <string name="settings_download_folder_app_sub">Visible seulement par ShadeTube ; supprimé à la désinstallation de l\'app</string>
+    <string name="settings_download_folder_shared">Dossier Téléchargements</string>
+    <string name="settings_download_folder_shared_sub">Download/ShadeTube sur le téléphone. Les autres apps peuvent lire les morceaux, qui restent après la désinstallation</string>
+    <string name="settings_download_folder_choose">Choisir un dossier…</string>
+    <string name="settings_download_folder_choose_sub">N\'importe quel dossier du téléphone où ShadeTube peut enregistrer</string>
+    <string name="settings_download_folder_footer">Seuls les nouveaux téléchargements vont dans le nouveau dossier ; les morceaux déjà téléchargés restent où ils sont.</string>
+    <string name="settings_download_folder_changed">Les nouveaux téléchargements vont dans %1$s</string>
+    <string name="settings_download_folder_rejected">ShadeTube ne peut pas enregistrer de morceaux dans ce dossier. Choisissez un dossier dans Download.</string>
+    <string name="settings_download_folder_permission">ShadeTube a besoin de l\'accès au stockage pour enregistrer hors de son propre dossier.</string>
 </resources>

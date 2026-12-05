@@ -85,6 +85,8 @@ private fun messageText(context: Context, m: SettingsMessage): String = when (m)
     is SettingsMessage.ListenBrainzConnected -> context.getString(R.string.settings_listenbrainz_connected_as, m.user)
     SettingsMessage.KeysSaved -> context.getString(R.string.settings_lastfm_keys_saved)
     SettingsMessage.LanguageChanged -> ""
+    is SettingsMessage.DownloadFolderChanged -> context.getString(R.string.settings_download_folder_changed, m.path)
+    SettingsMessage.DownloadFolderRejected -> context.getString(R.string.settings_download_folder_rejected)
 }
 
 private tailrec fun Context.findActivity(): android.app.Activity? = when (this) {

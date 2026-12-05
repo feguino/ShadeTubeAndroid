@@ -51,6 +51,10 @@ sealed interface SettingsMessage {
     data object KeysSaved : SettingsMessage
     /** Below Android 13: the activity must be recreated to show the new language. */
     data object LanguageChanged : SettingsMessage
+    /** New downloads now go to [path]. */
+    data class DownloadFolderChanged(val path: String) : SettingsMessage
+    /** The picked folder can't hold downloads; the setting was left as it was. */
+    data object DownloadFolderRejected : SettingsMessage
 }
 
 /**
@@ -190,6 +194,25 @@ class SettingsViewModel : ViewModel() {
                     downloadsDir = runCatching { Paths.downloadsDir.absolutePath }.getOrDefault(""),
                 )
             }
+        }
+    }
+
+    /**
+     * Sets the download folder ("" = the app folder). Another folder is only taken when a test write there works
+     * ([Paths.canHoldDownloads]); otherwise the setting stays and [SettingsMessage.DownloadFolderRejected] is sent.
+     * Existing downloads keep their recorded paths: only new downloads go to the new folder.
+     */
+    fun setDownloadsDir(path: String) {
+        viewModelScope.launch {
+            val ok = path.isEmpty() || withContext(AppDispatchers.io) { Paths.canHoldDownloads(File(path)) }
+            if (ok) {
+                change { it.copy(downloadsDir = path) }
+                val now = withContext(AppDispatchers.io) { Paths.downloadsDir.absolutePath }
+                _messages.tryEmit(SettingsMessage.DownloadFolderChanged(now))
+            } else {
+                _messages.tryEmit(SettingsMessage.DownloadFolderRejected)
+            }
+            refreshCaches()
         }
     }
 

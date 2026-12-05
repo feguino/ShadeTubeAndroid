@@ -198,4 +198,14 @@
     <string name="settings_blocked_note">Los elementos bloqueados se saltan en la cola y nunca aparecen en la radio ni en las sugerencias.</string>
     <string name="settings_unblock_cd">Desbloquear</string>
     <string name="settings_unblocked">\"%1$s\" desbloqueado</string>
+    <string name="settings_download_folder_app">Carpeta de la app</string>
+    <string name="settings_download_folder_app_sub">Solo ShadeTube la ve; se borra al desinstalar la app</string>
+    <string name="settings_download_folder_shared">Carpeta de descargas</string>
+    <string name="settings_download_folder_shared_sub">Download/ShadeTube en el teléfono. Otras apps pueden reproducir las canciones y se conservan al desinstalar</string>
+    <string name="settings_download_folder_choose">Elegir una carpeta…</string>
+    <string name="settings_download_folder_choose_sub">Cualquier carpeta del teléfono en la que ShadeTube pueda guardar</string>
+    <string name="settings_download_folder_footer">Solo las descargas nuevas van a la nueva carpeta; las canciones ya descargadas se quedan donde están.</string>
+    <string name="settings_download_folder_changed">Las nuevas descargas se guardan en %1$s</string>
+    <string name="settings_download_folder_rejected">ShadeTube no puede guardar canciones en esa carpeta. Elige una carpeta dentro de Download.</string>
+    <string name="settings_download_folder_permission">ShadeTube necesita acceso al almacenamiento para guardar fuera de su propia carpeta.</string>
 </resources>
