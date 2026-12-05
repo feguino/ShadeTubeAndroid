@@ -16,6 +16,9 @@ import android.text.TextUtils
 import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
 import com.app.shadetube.R
+import com.app.shadetube.ui.components.LOGO_DOT_RATIO
+import com.app.shadetube.ui.components.LOGO_RING_RATIO
+import com.app.shadetube.ui.components.LOGO_SHADE_ALPHA
 import java.io.File
 
 /** What the 9:16 "Yıl özeti" story shows (texts already localized). */
@@ -33,7 +36,7 @@ data class StoryData(
 )
 
 /**
- * Renders the shareable story card (SCREENS 20: surface0 background, accent glow, crescent mark, displayLarge
+ * Renders the shareable story card (SCREENS 20: surface0 background, accent glow, brand mark, displayLarge
  * numbers, top 5 list) to a 1080×1920 bitmap with the app's fonts (variable TTFs, weight set per paint).
  */
 object StoryCard {
@@ -71,14 +74,20 @@ object StoryCard {
 
         val left = 96f
         val right = WIDTH - 96f
-        // Crescent mark (logo_mark geometry: circle(32,32,26) − circle(41,26,21) − dot(24,38,5) in a 64 box).
+        // Brand mark (ui/components drawLogoMark: disc − ring hole, center dot, right half shaded) in a 96px box.
         val k = 96f / 64f
         val ox = left
         val oy = 120f
-        val crescent = Path().apply { addCircle(ox + 32 * k, oy + 32 * k, 26 * k, Path.Direction.CW) }
-        crescent.op(Path().apply { addCircle(ox + 41 * k, oy + 26 * k, 21 * k, Path.Direction.CW) }, Path.Op.DIFFERENCE)
-        crescent.op(Path().apply { addCircle(ox + 24 * k, oy + 38 * k, 5 * k, Path.Direction.CW) }, Path.Op.DIFFERENCE)
-        c.drawPath(crescent, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent })
+        val mx = ox + 32 * k
+        val my = oy + 32 * k
+        val mr = 30 * k
+        val mark = Path().apply { addCircle(mx, my, mr, Path.Direction.CW) }
+        mark.op(Path().apply { addCircle(mx, my, mr * LOGO_RING_RATIO, Path.Direction.CW) }, Path.Op.DIFFERENCE)
+        val markPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent }
+        c.save(); c.clipRect(0f, 0f, mx, HEIGHT.toFloat()); c.drawPath(mark, markPaint); c.restore()
+        c.save(); c.clipRect(mx, 0f, WIDTH.toFloat(), HEIGHT.toFloat())
+        c.drawPath(mark, Paint(markPaint).apply { alpha = (255 * LOGO_SHADE_ALPHA).toInt() }); c.restore()
+        c.drawCircle(mx, my, mr * LOGO_DOT_RATIO, markPaint)
         val shade = paint(brico, 64f, TEXT1, 800, "'opsz' 64")
         val tube = paint(brico, 64f, TEXT2, 400, "'opsz' 64")
         val wordY = oy + 48 * k + 22f

@@ -104,7 +104,7 @@ data class ShadeExtras(
     }
 }
 
-val LocalShadeAccent = staticCompositionLocalOf { ShadeAccent.from(clampAccent(BrandAmber, true, ShadeDark.accentFallback), ShadeDark.surface1) }
+val LocalShadeAccent = staticCompositionLocalOf { ShadeAccent.from(clampAccent(BrandLime, true, ShadeDark.accentFallback), ShadeDark.surface1) }
 val LocalShadeExtras = staticCompositionLocalOf { ShadeExtras.dark() }
 
 /** Accessors: `ShadeTheme.accent.accent`, `ShadeTheme.extras.text2`, `ShadeTheme.reduceMotion`. */
@@ -148,7 +148,7 @@ fun ShadeTubeTheme(
         darkTheme = dark,
         accentMode = settings.accentMode,
         artworkAccent = artworkAccent,
-        fixedAccent = parseHexColor(settings.fixedAccent) ?: BrandAmber,
+        fixedAccent = parseHexColor(settings.fixedAccent) ?: BrandLime,
         reduceMotion = settings.reduceMotion,
         content = content,
     )
@@ -160,7 +160,7 @@ fun ShadeTubeThemeOf(
     darkTheme: Boolean = true,
     accentMode: AccentMode = AccentMode.Dynamic,
     artworkAccent: Color? = null,
-    fixedAccent: Color = BrandAmber,
+    fixedAccent: Color = BrandLime,
     reduceMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
